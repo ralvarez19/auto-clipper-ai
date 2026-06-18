@@ -1,0 +1,16 @@
+# AutoClipper AI - dependencias
+# Python 3.11+ recomendado
+
+streamlit>=1.33.0
+faster-whisper>=1.0.0
+yt-dlp>=2024.4.9
+PyYAML>=6.0.1
+ffmpeg-python>=0.2.0
+scenedetect>=0.6.3          # opcional, deteccion de cambios visuales
+opencv-python>=4.9.0        # requerido por scenedetect
+numpy>=1.26.0
+
+# Notas:
+# - FFmpeg y FFprobe deben estar instalados en el sistema y en el PATH.
+#   (No se instalan via pip). Ver README.md
+# - faster-whisper descarga el modelo la primera vez que se usa.

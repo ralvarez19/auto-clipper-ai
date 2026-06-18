@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Datos generados
+projects/*
+outputs/*
+!projects/.gitkeep
+!outputs/.gitkeep
+
+# Modelos descargados
+models/
+*.bin
+*.pt
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/

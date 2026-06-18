@@ -1,0 +1,51 @@
+# AutoClipper AI - configuracion por defecto
+# Todos los valores pueden sobreescribirse desde la interfaz de Streamlit.
+
+# --- Procesamiento interno ---
+chunk:
+  duration_sec: 300        # bloques internos de 5 minutos
+  overlap_sec: 15          # solapamiento entre bloques
+
+# --- Transcripcion (faster-whisper) ---
+transcription:
+  model_size: "small"      # tiny, base, small, medium, large-v3
+  device: "auto"           # auto, cpu, cuda
+  compute_type: "auto"     # auto, int8, int8_float16, float16, float32
+  language: "auto"         # auto, es, en
+  beam_size: 5
+  vad_filter: true         # filtro de actividad de voz
+
+# --- Seleccion de clips ---
+clips:
+  max_duration_sec: 90     # duracion maxima de un clip
+  min_duration_sec: 30     # duracion minima recomendada
+  max_clips: 20            # tope de clips a exportar
+  min_score: 1.0           # score minimo para considerar un momento
+  merge_gap_sec: 2.5       # unir momentos separados por menos de esto
+
+# --- Resumen ---
+summary:
+  target_duration_sec: 420 # ~7 minutos
+  tolerance_sec: 30        # margen de aproximacion
+
+# --- Exportacion ---
+export:
+  vertical_width: 1080
+  vertical_height: 1920
+  fps: 30
+  video_codec: "libx264"
+  audio_codec: "aac"
+  crf: 20                  # calidad (menor = mejor)
+  preset: "veryfast"
+  burn_subtitles: true     # subtitulos quemados en los clips
+  summary_vertical: false  # exportar tambien el resumen en 9:16
+
+# --- Deteccion de escenas (opcional, PySceneDetect) ---
+scene_detect:
+  enabled: false
+  threshold: 27.0         # menor = mas sensible (mas cortes detectados)
+  snap_tolerance_sec: 1.0 # ajustar limites de clip al corte de escena cercano
+
+# --- Idiomas / fuentes permitidas ---
+ingest:
+  allowed_extensions: [".mp4", ".mov", ".mkv", ".webm"]
